@@ -1,20 +1,28 @@
 @import "tailwindcss";
 
 :root {
-  /* CEAT Industrial Color Palette */
-  --background: #0d0d0d;
-  --foreground: #f5f5f5;
-  --sidebar-bg: #171717;
-  --chat-bg: #212121;
-  --user-msg-bg: #2f2f2f;
-  --assistant-msg-bg: #171717;
-  --accent-orange: #ff6b00;
-  --accent-yellow: #ffc107;
-  --accent-green: #10b981;
-  --border-color: #333333;
-  --text-muted: #8e8e8e;
-  --input-bg: #2f2f2f;
-  --hover-bg: #3a3a3a;
+  /* CEAT Inspired Color Palette - Subtle & Modern */
+  --ceat-blue: #3B5998;
+  --ceat-blue-dark: #2C4373;
+  --ceat-blue-light: #5B7BC0;
+  --ceat-orange: #E86835;
+  --ceat-orange-light: #F07D4F;
+  --ceat-orange-dark: #D05A2B;
+  
+  /* UI Colors - Dark theme with blue undertones */
+  --background: #0C1220;
+  --foreground: #E8EDF5;
+  --sidebar-bg: #111827;
+  --chat-bg: #0C1220;
+  --user-msg-bg: rgba(59, 89, 152, 0.15);
+  --assistant-msg-bg: rgba(17, 24, 39, 0.6);
+  --accent-primary: #E86835;
+  --accent-secondary: #3B5998;
+  --accent-green: #34D399;
+  --border-color: rgba(59, 89, 152, 0.2);
+  --text-muted: #9CA3AF;
+  --input-bg: rgba(17, 24, 39, 0.8);
+  --hover-bg: rgba(59, 89, 152, 0.15);
 }
 
 @theme inline {
@@ -24,8 +32,13 @@
   --color-chat-bg: var(--chat-bg);
   --color-user-msg-bg: var(--user-msg-bg);
   --color-assistant-msg-bg: var(--assistant-msg-bg);
-  --color-accent-orange: var(--accent-orange);
-  --color-accent-yellow: var(--accent-yellow);
+  --color-accent-primary: var(--accent-primary);
+  --color-accent-secondary: var(--accent-secondary);
+  --color-ceat-blue: var(--ceat-blue);
+  --color-ceat-blue-dark: var(--ceat-blue-dark);
+  --color-ceat-blue-light: var(--ceat-blue-light);
+  --color-ceat-orange: var(--ceat-orange);
+  --color-ceat-orange-light: var(--ceat-orange-light);
   --color-accent-green: var(--accent-green);
   --color-border-color: var(--border-color);
   --color-text-muted: var(--text-muted);
@@ -49,21 +62,21 @@ body {
 
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--background);
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--border-color);
-  border-radius: 4px;
+  background: rgba(59, 89, 152, 0.3);
+  border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--text-muted);
+  background: rgba(59, 89, 152, 0.5);
 }
 
 /* Animations */
@@ -105,21 +118,12 @@ body {
   }
 }
 
-@keyframes shimmer {
-  0% {
-    background-position: -200% 0;
-  }
-  100% {
-    background-position: 200% 0;
-  }
-}
-
-@keyframes glow {
+@keyframes softGlow {
   0%, 100% {
-    box-shadow: 0 0 20px rgba(255, 107, 0, 0.3);
+    box-shadow: 0 0 15px rgba(232, 104, 53, 0.2);
   }
   50% {
-    box-shadow: 0 0 40px rgba(255, 107, 0, 0.5);
+    box-shadow: 0 0 25px rgba(232, 104, 53, 0.35);
   }
 }
 
@@ -135,15 +139,15 @@ body {
   animation: pulse 2s ease-in-out infinite;
 }
 
-.animate-glow {
-  animation: glow 2s ease-in-out infinite;
+.animate-soft-glow {
+  animation: softGlow 3s ease-in-out infinite;
 }
 
 /* Typing Indicator */
 .typing-dot {
-  width: 8px;
-  height: 8px;
-  background-color: var(--accent-orange);
+  width: 6px;
+  height: 6px;
+  background-color: var(--ceat-orange);
   border-radius: 50%;
   animation: typing 1.4s infinite ease-in-out;
 }
@@ -162,75 +166,55 @@ body {
 
 /* Gradient Text */
 .gradient-text {
-  background: linear-gradient(135deg, var(--accent-orange), var(--accent-yellow));
+  background: linear-gradient(135deg, var(--ceat-orange), var(--ceat-orange-light));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
-/* Glass Effect */
-.glass-effect {
-  background: rgba(23, 23, 23, 0.8);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-}
-
 /* Message Markdown Styling */
 .message-content h2 {
-  font-size: 1.1rem;
+  font-size: 1rem;
   font-weight: 600;
   margin-top: 1rem;
   margin-bottom: 0.5rem;
-  color: var(--accent-orange);
+  color: var(--ceat-orange);
 }
 
 .message-content h3 {
-  font-size: 1rem;
+  font-size: 0.9rem;
   font-weight: 600;
   margin-top: 0.75rem;
   margin-bottom: 0.5rem;
-  color: var(--accent-yellow);
+  color: var(--ceat-blue-light);
 }
 
 .message-content ul,
 .message-content ol {
   margin: 0.5rem 0;
-  padding-left: 1.5rem;
+  padding-left: 1.25rem;
 }
 
 .message-content li {
-  margin: 0.25rem 0;
+  margin: 0.2rem 0;
   line-height: 1.6;
 }
 
 .message-content p {
-  margin: 0.5rem 0;
+  margin: 0.4rem 0;
   line-height: 1.7;
 }
 
 .message-content code {
-  background: rgba(255, 107, 0, 0.15);
-  color: var(--accent-orange);
-  padding: 0.15rem 0.4rem;
+  background: rgba(232, 104, 53, 0.12);
+  color: var(--ceat-orange-light);
+  padding: 0.1rem 0.35rem;
   border-radius: 4px;
-  font-size: 0.9em;
+  font-size: 0.85em;
   font-family: var(--font-mono), monospace;
 }
 
 .message-content strong {
   color: var(--foreground);
   font-weight: 600;
-}
-
-/* Login Page Background Pattern */
-.industrial-pattern {
-  background-image: 
-    linear-gradient(30deg, #1a1a1a 12%, transparent 12.5%, transparent 87%, #1a1a1a 87.5%, #1a1a1a),
-    linear-gradient(150deg, #1a1a1a 12%, transparent 12.5%, transparent 87%, #1a1a1a 87.5%, #1a1a1a),
-    linear-gradient(30deg, #1a1a1a 12%, transparent 12.5%, transparent 87%, #1a1a1a 87.5%, #1a1a1a),
-    linear-gradient(150deg, #1a1a1a 12%, transparent 12.5%, transparent 87%, #1a1a1a 87.5%, #1a1a1a),
-    linear-gradient(60deg, #222 25%, transparent 25.5%, transparent 75%, #222 75%, #222),
-    linear-gradient(60deg, #222 25%, transparent 25.5%, transparent 75%, #222 75%, #222);
-  background-size: 80px 140px;
-  background-position: 0 0, 0 0, 40px 70px, 40px 70px, 0 0, 40px 70px;
 }
